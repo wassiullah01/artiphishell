@@ -1,0 +1,28 @@
+:root {
+  /* Core surfaces */
+  --bg: #0a0f1a;
+  --bg-elev: #0f1626;
+  --surface: #121a2b;
+  --surface-2: #161f33;
+  --border: #25304b;
+
+  /* Text */
+  --text: #e8ecff;
+  --muted: #a6b0ce;
+
+  /* Accents (neon cyan ➜ violet) */
+  --accent-1: #00ffe7;
+  --accent-2: #6c63ff;
+  --accent-3: #44e0ff;
+
+  /* UI */
+  --radius: 16px;
+  --shadow-lg: 0 24px 70px rgba(0,0,0,.45), 0 2px 12px rgba(0,0,0,.25);
+  --shadow-md: 0 14px 40px rgba(0,0,0,.35), 0 1px 6px rgba(0,0,0,.25);
+  --container: 1220px;
+
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+
+  --ease-spring: cubic-bezier(.2,.8,.2,1);
+}

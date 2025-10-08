@@ -1,0 +1,27 @@
+{
+  "name": "artiphishell",
+  "version": "1.0.0",
+  "description": "Artiphishell Business Website - MERN Stack Application",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd web && npm run dev",
+    "build": "cd web && npm run build",
+    "start": "cd server && npm start",
+    "install-all": "npm install && cd server && npm install && cd ../web && npm install"
+  },
+  "keywords": [
+    "mern",
+    "react",
+    "express",
+    "postgresql",
+    "business",
+    "website"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
