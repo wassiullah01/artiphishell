@@ -38,7 +38,8 @@ function QuoteForm() {
         email: "",
         first: "",
         last: "",
-        subject: "",
+        company_name: "",
+        software_type: "",  
         message: "",
         subscribe: false,
     });
@@ -71,6 +72,8 @@ function QuoteForm() {
         }
         if (!values.first.trim()) nextErrors.first = "This field is required";
         if (!values.last.trim()) nextErrors.last = "This field is required";
+        if (!values.company_name.trim()) nextErrors.company_name = "This field is required";
+        if (!values.software_type.trim()) nextErrors.software_type = "This field is required";
         return nextErrors;
     };
 
@@ -127,19 +130,34 @@ function QuoteForm() {
                     </label>
                 </div>
 
-                <label className="field">
-                    <span>Subject</span>
+                <label className={`field ${errors.company_name ? "error" : ""}`}>
+                    <span>Company Name*</span>
                     <input
                         type="text"
-                        name="subject"
-                        value={values.subject}
+                        name="company_name"
+                        value={values.company_name}
                         onChange={onChange}
-                        placeholder="What services are you interested in?"
+                        placeholder="Enter your company name"
+                        required
                     />
+                    {errors.company_name && <small className="error-text">{errors.company_name}</small>}
+                </label>
+
+                <label className={`field ${errors.software_type ? "error" : ""}`}>
+                    <span>Software Type*</span>
+                    <input
+                        type="text"
+                        name="software_type"
+                        value={values.software_type}
+                        onChange={onChange}
+                        placeholder="What kind of software do you need tested?"
+                        required
+                    />
+                    {errors.software_type && <small className="error-text">{errors.software_type}</small>}
                 </label>
 
                 <label className="field">
-                    <span>Message</span>
+                    <span>Additional Comments</span>
                     <textarea
                         className="input"
                         name="message"
@@ -186,8 +204,8 @@ function QuoteForm() {
                     <DialogTitle sx={{ fontWeight: 800, letterSpacing: "-.2px", justifyContent: "center", marginBottom: "10px" }}>
                         Request received 🎉
                     </DialogTitle>
-                    <DialogContent sx={{ color: "#aeb8d4", textAlign: "center" }}>
-                        Thanks for reaching out. We’ve received your details and our team will contact you shortly
+                    <DialogContent sx={{ color: "#aeb8d4", textAlign: "center", fontSize: "15px" }}>
+                        Thanks for reaching out! We’ve received your details and our team will contact you shortly
                         with a custom quote tailored to your requirements
                     </DialogContent>
                     <DialogActions sx={{ gap: 1.2 }}>

@@ -93,79 +93,95 @@ function Header() {
       className={`site-header ${scrolled ? "scrolled" : ""} ${open ? "menu-open" : ""}`}
     >
       <div className="header-inner">
-        {/* Brand */}
-        <Link to="/" className="brand" aria-label="Artiphishell — Home" onClick={closeMenu}>
-          <img src={logo} alt="Artiphishell logo" width="160" height="40" />
-        </Link>
+        {/* Brand — fixed left */}
+        <div className="brand-wrapper">
+          <Link to="/" className="brand" aria-label="Artiphishell — Home" onClick={closeMenu}>
+            <img src={logo} alt="Artiphishell logo" width="160" height="40" />
+          </Link>
+        </div>
 
-        {/* Desktop nav */}
-        <nav className="nav desktop-only" aria-label="Primary">
-          <ul>
-            <li>
-              <NavLink to="/pricing" className={({ isActive }) => isActive ? "active" : undefined}>
-                Pricing
-              </NavLink>
-            </li>
-            <li>
-              <NavLink to="/team" className={({ isActive }) => isActive ? "active" : undefined}>
-                Team
-              </NavLink>
-            </li>
-            <li>
-              <a href="#contact">Contact</a>
-            </li>
-          </ul>
-        </nav>
+        {/* Nav — fixed right */}
+        <div className="nav-wrapper">
+          <nav className="nav desktop-only" aria-label="Primary">
+            <ul>
+              <li>
+                <NavLink to="/pricing" className={({ isActive }) => (isActive ? "active" : undefined)}>
+                  Pricing
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/team" className={({ isActive }) => (isActive ? "active" : undefined)}>
+                  Team
+                </NavLink>
+              </li>
+              <li>
+                <a href="#contact">Contact</a>
+              </li>
+            </ul>
+          </nav>
 
-        {/* Hamburger (mobile) */}
-      {isMobile && (
-        <button
-          ref={btnRef}
-          className="hamburger"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={toggle}
-          onPointerDown={(e) => e.stopPropagation()}
-        >
-          {open ? (
-            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-              <path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
-          ) : (
-            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
-              <path d="M3 6h18M3 12h18M7 18h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
+          {isMobile && (
+            <button
+              ref={btnRef}
+              className="hamburger"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={toggle}
+              onPointerDown={(e) => e.stopPropagation()}
+            >
+              {open ? (
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+                  <path d="M3 6h18M3 12h18M7 18h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
+              )}
+            </button>
           )}
-        </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {isMobile && (
+        <div
+          ref={menuRef}
+          id="mobile-menu"
+          className={`mobile-menu ${open ? "open" : ""}`}
+          aria-hidden={!open}
+        >
+          <nav className="nav mobile-only" aria-label="Mobile Navigation">
+            <ul>
+              <li>
+                <NavLink 
+                  to="/pricing" 
+                  className={({ isActive }) => (isActive ? "active" : undefined)}
+                  onClick={closeMenu}
+                >
+                  Pricing
+                </NavLink>
+              </li>
+              <li>
+                <NavLink 
+                  to="/team" 
+                  className={({ isActive }) => (isActive ? "active" : undefined)}
+                  onClick={closeMenu}
+                >
+                  Team
+                </NavLink>
+              </li>
+              <li>
+                <a href="#contact" onClick={closeMenu}>
+                  Contact
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
       )}
-    </div>
 
-      {/* Mobile dropdown */ }
-  {
-    isMobile && (
-      <nav
-        id="mobile-menu"
-        ref={menuRef}
-        className={`mobile-menu ${open ? "open" : ""}`}
-        aria-label="Mobile Navigation"
-        aria-hidden={!open}
-      >
-        <NavLink to="/pricing" onClick={closeMenu} className={({ isActive }) => isActive ? "active" : undefined}>
-          Pricing
-        </NavLink>
-        <NavLink to="/team" onClick={closeMenu} className={({ isActive }) => isActive ? "active" : undefined}>Team</NavLink>
-        <a href="#contact" onClick={closeMenu}>Contact</a>
-        <a className="btn btn-primary w-full" href="#demo" onClick={closeMenu}>Book a demo</a>
-
-        {/* <div className="mobile-socials">
-            <a href="https://linkedin.com/company/artiphishell" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://github.com/artiphishell" target="_blank" rel="noopener noreferrer">GitHub</a>
-            <a href="https://twitter.com/artiphishell" target="_blank" rel="noopener noreferrer">X</a>
-          </div> */}
-      </nav>
-    )
-  }
     </header >
   );
 }

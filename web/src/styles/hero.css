@@ -3,13 +3,13 @@
    ========================= */
 .hero {
   position: relative;
-  min-height: clamp(600px, 85vh, 900px);
+  min-height: clamp(500px, 70vh, 700px);
   max-height: 100vh;
   display: grid !important;
   grid-template-columns: 1fr 1fr !important;
-  align-items: center;
+  align-items: start;
   justify-content: center;
-  padding: 60px 24px;
+  padding: 20px 24px 60px 24px;
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
@@ -26,16 +26,17 @@
 .hero-home-left { 
   position: relative; 
   z-index: 51; 
-  padding-block: 4vh;
+  padding-block: 0;
   grid-column: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   max-width: 600px;
+  margin-top: 10px;
 }
 
 .hero-heading {
-  font-size: clamp(56px, 6vw, 72px);
+  font-size: clamp(56px, 6vw, 70px);
   line-height: 1.1;
   margin-bottom: 24px;
   background: linear-gradient(135deg, #ffffff 0%, #4b73db 100%);
@@ -75,7 +76,8 @@
   display: flex; 
   justify-content: center;
   grid-column: 2;
-  align-items: center;
+  align-items: flex-start;
+  margin-top: 10px;
 }
 
 .hero-visual { 
@@ -308,6 +310,7 @@
   .hero {
     max-width: 1200px;
     gap: 60px;
+    padding: 15px 24px 60px 24px;
   }
   .triage-container{ 
     width: 100%; 
@@ -324,6 +327,7 @@
   .hero {
     max-width: 1000px;
     gap: 50px;
+    padding: 15px 24px 60px 24px;
   }
   .triage-container{ 
     width: 100%; 
@@ -340,13 +344,14 @@
   .hero{
     grid-template-columns: 1fr 1fr !important;
     gap: 40px;
-    padding: 40px 20px;
+    padding: 15px 20px 50px 20px;
     max-width: 900px;
   }
   .hero-home-left{ 
     order: 1; 
     text-align: left; 
-    padding-block: 4vh;
+    padding-block: 0;
+    margin-top: 5px;
     grid-column: 1 !important;
     max-width: 400px;
   }
@@ -354,6 +359,7 @@
   .hero-home-right{ 
     order: 2;
     grid-column: 2 !important;
+    margin-top: 5px;
   }
   .lede{ font-size: 18px; max-width: 100%; margin: 0 0 24px 0;}
   .triage-container{ 
@@ -379,7 +385,7 @@
     overflow: hidden;
     margin-bottom: 40px;
     z-index: 10;
-    padding: 20px 15px;
+    padding: 20px 15px 40px 15px;
     max-width: none;
   }
   .hero-heading {
@@ -388,7 +394,8 @@
   .hero-home-left{ 
     order: 1; 
     text-align: center; 
-    padding-block: 4vh;
+    padding-block: 0;
+    margin-top: 20px;
     grid-column: 1 !important;
     grid-row: 1;
     z-index: 11;
@@ -400,43 +407,70 @@
     grid-column: 1 !important;
     grid-row: 2;
     z-index: 11;
+    margin-top: 20px;
   }
   .triage-container{ 
-    width: min(94vw, 400px); 
-    height: 320px; 
-    margin: 30px auto; 
-    overflow: hidden; 
+    width: min(90vw, 350px); 
+    height: 280px; 
+    margin: 20px auto 60px auto; 
+    overflow: visible; 
     z-index: 52;
   }
   .card-stack{ 
-    width: min(86vw, 300px); 
-    height: 180px; 
+    width: min(80vw, 250px); 
+    height: 150px; 
     z-index: 55; 
   }
   .ai-brain{ 
     z-index: 60; 
-    width: 80px;
-    height: 80px;
-    font-size: 3rem;
+    width: 60px;
+    height: 60px;
+    font-size: 2.5rem;
   }
   .ai-brain .robot-emoji {
-    font-size: 3rem;
+    font-size: 2.5rem;
   }
   .swipe-indicator{ 
-    font-size: 4rem; 
+    font-size: 3rem; 
   }
   .results-area{ 
-    gap: 2rem; 
-    margin: -20px auto; 
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 1rem; 
+    margin: 0 auto; 
+    z-index: 80;
   }
   .result-counter{ 
-    font-size: 0.8rem; 
-    padding: 6px 10px; 
+    font-size: 0.7rem; 
+    padding: 4px 8px; 
+  }
+  .result-counter span:last-child {
+    font-size: 0.65rem;
   }
   .lede{ 
     font-size: 16px; 
     max-width: 90%; 
     margin: 0 auto 24px auto;
+  }
+  .warning-card {
+    padding: 1.2rem;
+    font-size: 0.9rem;
+  }
+  .warning-card .warning-icon{ 
+    font-size: 2.2rem; 
+    margin-bottom: 0.8rem; 
+  }
+  .warning-card .warning-text{ 
+    font-size: 0.9rem; 
+    line-height: 1.3; 
+  }
+  .warning-card .severity-badge{
+    top: 15px; 
+    right: 15px;
+    padding: 0.3rem 0.6rem; 
+    font-size: 0.7rem; 
   }
 }
 
@@ -447,40 +481,79 @@
     overflow: hidden;
     margin-bottom: 30px;
     z-index: 10;
-    padding: 15px 10px;
+    padding: 15px 10px 0px 10px;
   }
   .hero-heading {
     font-size: 36px;
     letter-spacing: -0.02em;
-    margin-bottom: 0px;
+    margin-bottom: 25px;
   }
   .hero-home-left{ 
     grid-column: 1 !important;
     grid-row: 1;
     z-index: 11;
+    margin-top: 15px;
   }
   .hero-home-right{ 
     grid-column: 1 !important;
     grid-row: 2;
     z-index: 11;
+    margin-top: 15px;
   }
   .triage-container{ 
-    height: 200px; 
-    margin: 20px auto; 
-    overflow: hidden; 
+    height: 180px; 
+    margin: 30px auto 50px auto; 
+    overflow: visible; 
     z-index: 52;
   }
   .card-stack{ 
-    height: 160px; 
+    height: 140px; 
     z-index: 55; 
   }
   .ai-brain{ 
     z-index: 60; 
-    width: 70px;
-    height: 70px;
-    font-size: 2.5rem;
+    width: 50px;
+    height: 50px;
+    font-size: 2rem;
   }
   .ai-brain .robot-emoji {
-    font-size: 2.5rem;
+    font-size: 2rem;
+  }
+  .swipe-indicator{ 
+    font-size: 2.5rem; 
+  }
+  .results-area{ 
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    gap: 0.8rem; 
+    margin: 20px auto; 
+    z-index: 80;
+  }
+  .result-counter{ 
+    font-size: 0.65rem; 
+    padding: 3px 6px; 
+  }
+  .result-counter span:last-child {
+    font-size: 0.6rem;
+  }
+  .warning-card {
+    padding: 1rem;
+    font-size: 0.8rem;
+  }
+  .warning-card .warning-icon{ 
+    font-size: 1.8rem; 
+    margin-bottom: 0.6rem; 
+  }
+  .warning-card .warning-text{ 
+    font-size: 0.8rem; 
+    line-height: 1.2; 
+  }
+  .warning-card .severity-badge{
+    top: 12px; 
+    right: 12px;
+    padding: 0.2rem 0.5rem; 
+    font-size: 0.6rem; 
   }
 }
