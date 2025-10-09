@@ -10,7 +10,7 @@ import "./styles/animations.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/artiphishell">
       <App />
     </BrowserRouter>
   </React.StrictMode>
