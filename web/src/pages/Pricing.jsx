@@ -46,8 +46,8 @@ function QuoteForm() {
     subscribe: false,
   });
   const [errors, setErrors] = useState({});
-  const [submitError, setSubmitError] = useState("");   
-  const [loading, setLoading] = useState(false);        
+  const [submitError, setSubmitError] = useState("");
+  const [loading, setLoading] = useState(false);
   const [openModal, setOpenModal] = useState(false);
 
   const cbId = useId();
@@ -81,7 +81,7 @@ function QuoteForm() {
 
   const API_BASE =
     import.meta.env.VITE_API_BASE?.replace(/\/+$/, "") ||
-    "https://your-backend.vercel.app"; // ← put your real backend domain here if you like
+    "https://artiphishell.vercel.app";
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -310,7 +310,48 @@ export default function Pricing() {
               <span className="accent"> runtime protection</span>. Share a quick overview of your stack and we’ll map it
               to a precise plan that fits your CI/CD pipeline.
             </p>
-            {/* … your 5 FAQ items exactly as you already have … */}
+            <div className="faqs">
+              <FAQItem
+                q="How is Artiphishell licensed?"
+                a={
+                  <p>
+                    Artiphishell is offered as an <span style={{ color: "white" }}>annual subscription</span> based on the number of <span style={{ color: "white" }}>active developers</span>. Add-ons include automated patching, SBOM/CVE validation, and premium support, available for <span style={{ color: "white" }}>cloud, private-cloud,</span> or <span style={{ color: "white" }}>on-prem</span> deployments.
+                  </p>
+                }
+              />
+              <FAQItem
+                q="How does Artiphishell find and fix vulnerabilities?"
+                a={
+                  <p>
+                    Our <span style={{ color: "white" }}>Cyber Reasoning System (CRS)</span> uses advanced AI-driven analysis to detect real vulnerabilities, reproduce them with <span style={{ color: "white" }}>verified PoCs</span>, and automatically generate safe, validated patches — all traceable with detailed logs.
+                  </p>
+                }
+              />
+              <FAQItem
+                q="Which tools and workflows does it integrate with?"
+                a={
+                  <p>
+                    Artiphishell connects with tools like <span style={{ color: "white" }}>Snyk, Checkmarx, Semgrep, GitHub Actions, GitLab CI,</span> and <span style={{ color: "white" }}>Jenkins</span>, and syncs directly to <span style={{ color: "white" }}>Jira</span> or <span style={{ color: "white" }}>Azure Boards</span> for streamlined triage and tracking.
+                  </p>
+                }
+              />
+              <FAQItem
+                q="Does my source code stay secure?"
+                a={
+                  <p>
+                    Yes. For <span style={{ color: "white" }}>on-prem</span> and <span style={{ color: "white" }}>private-cloud</span> options, your source code <span style={{ color: "white" }}>never leaves your environment</span>. We use encryption, allowlists, and access control to ensure full data protection.
+                  </p>
+                }
+              />
+              <FAQItem
+                q="What kind of support can I expect?"
+                a={
+                  <p>
+                    Standard support comes with all plans. <span style={{ color: "white" }}>Premium tiers</span> include faster response SLAs, dedicated security engineers, and integration support to tailor Artiphishell to your environment.
+                  </p>
+                }
+              />
+            </div>
           </div>
           <div className="right">
             <QuoteForm />

@@ -1,11 +1,11 @@
 // utils/sendEmail.js
 import nodemailer from "nodemailer";
+import dotenv from "dotenv";
+dotenv.config();
 
-const {
-  EMAIL_USER,
-  EMAIL_PASS,
-  RECEIVER_EMAIL,
-} = process.env;
+const EMAIL_USER = process.env.EMAIL_USER;
+const EMAIL_PASS = process.env.EMAIL_PASS;
+const RECEIVER_EMAIL = process.env.RECEIVER_EMAIL;
 
 if (!EMAIL_USER || !EMAIL_PASS || !RECEIVER_EMAIL) {
   console.warn(
