@@ -1,6 +1,4 @@
-// index.js (ESM – works on Vercel + Render + local)
-// Run locally: `npm run dev`
-// Deploy: Vercel/Render will import the app (export default app)
+// index.js — fixed for Vercel/Render and proper CORS handling
 
 import express from "express";
 import cors from "cors";
@@ -10,43 +8,52 @@ import formRoutes from "./routes/formRoutes.js";
 dotenv.config();
 
 const app = express();
-
-// ---------- Security & body parsing ----------
 app.use(express.json({ limit: "1mb" }));
 
-// CORS: only allow your production frontend + localhost in dev
-const ALLOWED_ORIGINS = [
-  process.env.FRONTEND_ORIGIN || "https://wassiullah01.github.io",
-  "http://localhost:5173", // Vite dev
+// ---- ALLOWED ORIGINS ----
+// Path segments (/artiphishell/) are ignored in CORS, so we strip them.
+const ALLOWED_ORIGINS = new Set([
+  (process.env.FRONTEND_ORIGIN || "https://wassiullah01.github.io").replace(/\/+$/, ""),
+  "http://localhost:5173",
   "http://127.0.0.1:5173",
-];
+]);
 
+// ---- CORS middleware ----
 app.use(
   cors({
-    origin(origin, cb) {
-      // Allow non-browser clients / curl (no origin)
-      if (!origin) return cb(null, true);
-      if (ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
-      return cb(new Error("CORS: origin not allowed"), false);
+    origin(origin, callback) {
+      if (!origin) return callback(null, true); // allow server-to-server & tools
+      try {
+        const cleanOrigin = origin.replace(/\/+$/, "");
+        if (ALLOWED_ORIGINS.has(cleanOrigin)) return callback(null, true);
+        console.warn("❌ CORS blocked:", origin);
+        return callback(new Error("CORS: origin not allowed"), false);
+      } catch (err) {
+        return callback(err);
+      }
     },
-    methods: ["POST", "OPTIONS"],
+    methods: ["GET", "POST", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: false,
   })
 );
 
-// Health check
+// Always respond to preflight to avoid 500s
+app.options("*", cors());
+
+// ---- Health check ----
 app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "artiphishell-backend" });
 });
 
-// Routes
+// ---- Routes ----
 app.use("/api/form", formRoutes);
 
-// ------------- Start server locally -------------
+// ---- Local server (for dev) ----
 const PORT = process.env.PORT || 5000;
 if (process.env.NODE_ENV !== "production" && !process.env.VERCEL) {
-  app.listen(PORT, () => console.log(`API listening on http://localhost:${PORT}`));
+  app.listen(PORT, () => console.log(`✅ API running at http://localhost:${PORT}`));
 }
 
-// Export for Vercel/Render
+// Export for Vercel / Render
 export default app;
