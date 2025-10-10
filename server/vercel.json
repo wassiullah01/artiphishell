@@ -1,12 +1,18 @@
 {
     "version": 2,
     "functions": {
+      "api/**/*.js": {
+        "runtime": "nodejs18.x"
+      },
       "index.js": {
-        "runtime": "nodejs20.x"
+        "runtime": "nodejs18.x"
       }
     },
     "routes": [
-      { "src": "/(.*)", "dest": "/index.js" }
+      {
+        "src": "/(.*)",
+        "dest": "index.js"
+      }
     ]
   }
   
