@@ -3,7 +3,7 @@ import { google } from "googleapis";
 import fs from "node:fs";
 
 const SHEET_ID = process.env.GOOGLE_SHEET_ID;
-const DEFAULT_RANGE = "Sheet1!A:H";
+const DEFAULT_RANGE = "Sheet1!A1:H";
 
 /**
  * Read service account creds from one of:
@@ -53,6 +53,7 @@ function getSheets() {
   return sheetsClient;
 }
 
+/** Ensure that the sheet 'Sheet1' exists */
 async function ensureSheetExists(sheets, spreadsheetId, title = "Sheet1") {
   const meta = await sheets.spreadsheets.get({ spreadsheetId });
   const exists = meta.data.sheets?.some((s) => s.properties?.title === title);
@@ -66,13 +67,41 @@ async function ensureSheetExists(sheets, spreadsheetId, title = "Sheet1") {
   });
 }
 
+/** Ensure that the first row has column headers */
+async function ensureHeaderRow(sheets, spreadsheetId) {
+  const res = await sheets.spreadsheets.values.get({
+    spreadsheetId,
+    range: "Sheet1!A1:H1",
+  });
+
+  if (res.data.values && res.data.values.length > 0) return; // already has headers
+
+  const headers = [
+    "Submitted At",
+    "Email",
+    "First Name",
+    "Last Name",
+    "Company Name",
+    "Software Type",
+    "Message",
+    "Subscribed",
+  ];
+
+  await sheets.spreadsheets.values.update({
+    spreadsheetId,
+    range: "Sheet1!A1:H1",
+    valueInputOption: "RAW",
+    requestBody: { values: [headers] },
+  });
+}
+
+/** Save a new submission row into Google Sheets */
 export async function saveToGoogleSheets(data) {
-  if (!SHEET_ID) {
-    throw new Error("SHEETS_CONFIG: GOOGLE_SHEET_ID env var is required");
-  }
+  if (!SHEET_ID) throw new Error("SHEETS_CONFIG: GOOGLE_SHEET_ID env var is required");
 
   const sheets = getSheets();
   await ensureSheetExists(sheets, SHEET_ID, "Sheet1");
+  await ensureHeaderRow(sheets, SHEET_ID);
 
   const row = [
     data.submittedAt || new Date().toISOString(),
@@ -94,7 +123,6 @@ export async function saveToGoogleSheets(data) {
       requestBody: { values: [row] },
     });
   } catch (err) {
-    // Surface a clear, short error for the controller
     throw new Error(`SHEETS_APPEND_FAILED: ${err?.message || err}`);
   }
 }
