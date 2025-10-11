@@ -4,6 +4,18 @@ import { saveToGoogleSheets } from "../utils/googleSheets.js";
 
 const REQUIRED = ["email", "first", "last", "company_name", "software_type"];
 
+function formatDate() {
+  return new Date().toLocaleString("en-GB", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: true,
+    timeZoneName: "short",
+  });
+}
+
 export async function handleFormSubmit(req, res) {
   try {
     const body = req.body || {};
@@ -25,7 +37,7 @@ export async function handleFormSubmit(req, res) {
       software_type: String(body.software_type || "").trim(),
       message: String(body.message || "").trim(),
       subscribe: Boolean(body.subscribe),
-      submittedAt: new Date().toISOString(),
+      submittedAt: formatDate(),
       ip: req.headers["x-forwarded-for"] || req.socket.remoteAddress || "",
       ua: req.headers["user-agent"] || "",
     };

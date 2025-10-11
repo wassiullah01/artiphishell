@@ -104,7 +104,15 @@ export async function saveToGoogleSheets(data) {
   await ensureHeaderRow(sheets, SHEET_ID);
 
   const row = [
-    data.submittedAt || new Date().toISOString(),
+    data.submittedAt || new Date().toLocaleString("en-GB", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: true,
+      timeZoneName: "short",
+    }),
     data.email || "",
     data.first || "",
     data.last || "",
