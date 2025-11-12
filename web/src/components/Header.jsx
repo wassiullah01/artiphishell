@@ -115,7 +115,9 @@ function Header() {
                 </NavLink>
               </li>
               <li>
-                <a href="#contact">Contact</a>
+                <NavLink to="/contact" className={({ isActive }) => (isActive ? "active" : undefined)}>
+                  Contact
+                </NavLink>
               </li>
             </ul>
           </nav>
@@ -173,9 +175,13 @@ function Header() {
                 </NavLink>
               </li>
               <li>
-                <a href="#contact" onClick={closeMenu}>
+                <NavLink 
+                  to="/contact" 
+                  className={({ isActive }) => (isActive ? "active" : undefined)}
+                  onClick={closeMenu}
+                >
                   Contact
-                </a>
+                </NavLink>
               </li>
             </ul>
           </nav>

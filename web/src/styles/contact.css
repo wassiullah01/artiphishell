@@ -1,0 +1,269 @@
+/* Import theme variables */
+@import url("../styles/variables.css");
+
+/* ====== CONTACT PAGE CONTAINER ====== */
+.contact-page {
+  min-height: 100vh;
+  background: 
+    radial-gradient(1400px 800px at 85% 15%, rgba(0, 255, 231, 0.15), transparent 70%),
+    radial-gradient(1200px 600px at 15% 85%, rgba(108, 99, 255, 0.12), transparent 70%),
+    radial-gradient(1000px 500px at 50% 50%, rgba(68, 224, 255, 0.08), transparent 75%),
+    linear-gradient(180deg, #0a0f1a 0%, #0f1626 30%, #121a2b 60%, #0b1020 100%);
+  padding: clamp(60px, 8vw, 120px) clamp(20px, 4vw, 60px);
+  position: relative;
+}
+
+/* Main container with side-by-side layout on desktop */
+.contact-container {
+  max-width: var(--container);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 150px;
+  align-items: stretch; /* Equal heights for both columns */
+}
+
+/* ====== LEFT SIDE: CONTACT INFORMATION ====== */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 32px);
+  justify-content: flex-start; /* Align content to top */
+}
+
+.contact-title {
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  margin: 0;
+  background: linear-gradient(90deg, var(--accent-1) 0%, var(--accent-2) 50%, var(--accent-3) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.contact-description {
+  font-size: clamp(15px, 1.8vw, 18px);
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Support Hours Card */
+.support-hours-card {
+  background: linear-gradient(180deg, 
+    color-mix(in lab, var(--surface) 88%, transparent), 
+    color-mix(in lab, var(--surface-2) 88%, transparent)
+  );
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(28px, 3.5vw, 40px);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.5vw, 28px);
+  flex: 1; /* Take available space for equal heights */
+  justify-content: space-between;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.support-hours-heading {
+  font-size: clamp(20px, 2.5vw, 24px);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.support-hours-text,
+.support-response-time {
+  font-size: clamp(15px, 1.8vw, 17px);
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.support-response-time {
+  margin-top: 4px;
+}
+
+/* Contact Support Button inside card */
+.contact-support-btn {
+  /* Ensure border and padding are always applied */
+  box-sizing: border-box;
+  padding: clamp(12px, 1.5vw, 16px) clamp(24px, 3vw, 32px);
+  font-size: clamp(14px, 1.6vw, 16px);
+  font-weight: 500;
+  width: 170px;
+  margin-left: 15px;
+  letter-spacing: 0.5px;
+  text-align: center;
+  border-radius: 50px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  border: none;
+  background: var(--accent-1, #00ffe7); /* ensure background present for radius/padding to be visible */
+  color: #181c22; /* Adapt to your theme */
+  cursor: pointer;
+  outline: none;
+}
+
+.contact-support-btn:hover {
+  transform: translateY(-2px);
+}
+
+.contact-support-btn:active {
+  transform: translateY(0);
+}
+
+/* ====== RIGHT SIDE: OPENSTREETMAP IFRAME ====== */
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.map-wrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 255, 231, 0.15), 
+              0 4px 16px rgba(108, 99, 255, 0.15),
+              var(--shadow-lg);
+  border-color: rgba(0, 255, 231, 0.3);
+}
+
+.map-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--radius);
+  filter: grayscale(100%) brightness(0.7) contrast(1.2);
+  transition: filter 0.4s ease;
+}
+
+.map-wrapper:hover .map-iframe {
+  filter: grayscale(0%) brightness(1) contrast(1);
+}
+
+/* ====== RESPONSIVE: MOBILE VIEW ====== */
+@media (max-width: 968px) {
+  .contact-page {
+    padding: 80px 60px;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+    gap: 80px;
+  }
+
+  /* On mobile, map goes below the contact info */
+  .map-container {
+    order: 2;
+    min-height: 400px;
+  }
+
+  .map-wrapper {
+    min-height: 400px;
+  }
+
+  .contact-info {
+    order: 1;
+  }
+
+  .contact-support-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  /* Mobile (<=968px): show colorful map, disable grayscale */
+  .map-iframe { filter: none !important; }
+  .map-wrapper:hover .map-iframe { filter: none !important; }
+}
+
+/* ====== TABLET ADJUSTMENTS ====== */
+@media (max-width: 768px) {
+  .contact-container {
+    gap: 60px;
+  }
+
+  .support-hours-card {
+    padding: 24px;
+    gap: 20px;
+  }
+
+  .contact-support-btn {
+    padding: 14px 24px;
+    font-size: 15px;
+  }
+
+  .map-container {
+    min-height: 400px;
+  }
+
+  .map-wrapper {
+    min-height: 400px;
+  }
+
+  /* Tablet (<=768px): show colorful map, disable grayscale */
+  .map-iframe { filter: none !important; }
+  .map-wrapper:hover .map-iframe { filter: none !important; }
+}
+
+/* ====== SMALL MOBILE ====== */
+@media (max-width: 480px) {
+  .contact-page {
+    padding: 50px 30px 100px;
+  }
+
+  .contact-container {
+    gap: 50px;
+  }
+
+  .support-hours-card {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .contact-support-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .map-container {
+    min-height: 350px;
+  }
+
+  .map-wrapper {
+    min-height: 350px;
+  }
+
+  /* Small mobile (<=480px): show colorful map, disable grayscale */
+  .map-iframe { filter: none !important; }
+  .map-wrapper:hover .map-iframe { filter: none !important; }
+}
+
