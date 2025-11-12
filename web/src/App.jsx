@@ -6,6 +6,7 @@ import Loader from "./components/Loader";
 import Home from "./pages/Home";
 import Pricing from "./pages/Pricing";
 import Teams from "./pages/Teams";
+import Contact from "./pages/Contact";
 
 function useInitialLoaderFlag() {
   return useMemo(() => {
@@ -34,6 +35,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/pricing" element={<Pricing />} />
         <Route path="/team" element={<Teams />} />
+        <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 

@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy:preview": "node deploy-surge.js"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
@@ -15,8 +16,10 @@
     "@mui/icons-material": "^7.3.2",
     "@mui/joy": "^5.0.0-beta.52",
     "@mui/material": "^7.3.2",
+    "@react-google-maps/api": "^2.20.7",
     "@vitejs/plugin-react": "^4.3.0",
     "axios": "^1.12.2",
+    "framer-motion": "^12.23.24",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^6.26.0",

@@ -10,7 +10,8 @@ import "./styles/animations.css";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <BrowserRouter basename="/artiphishell">
+    <BrowserRouter basename="/artiphishell">   GitHub Pages deployment with custom domain
+    {/* <BrowserRouter>   // Surge deployment with custom domain */}
       <App />
     </BrowserRouter>
   </React.StrictMode>
